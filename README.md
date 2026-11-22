@@ -44,7 +44,7 @@ Currently, I am focused on advancing risk analytics for e-commerce and financial
 
 ## Connect
 
-- Blog: [Here](https://medium.com/@monbolds) 
+- Blog: [Here](https://medium.com/@monte_b) 
 
 ---
 
