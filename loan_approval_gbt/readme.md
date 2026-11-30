@@ -1,7 +1,7 @@
 # Loan Approval Prediction System (Gradient Boosting Models)
 
 This project presents a complete end-to-end machine learning workflow designed to predict whether a loan application should be approved or rejected based on applicant and loan characteristics.  
-The system evaluates multiple gradient boosting frameworks — Gradient Boosting, XGBoost, LightGBM, and CatBoost — to identify the most efficient and accurate approach for financial decision-making.
+The system evaluates multiple gradient boosting frameworks ( Gradient Boosting, XGBoost, LightGBM, and CatBoost ) to identify the most efficient and accurate approach for financial decision-making.
 
 ---
 
