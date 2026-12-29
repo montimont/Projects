@@ -1,0 +1,15 @@
+agent,case,test_case,required_tools,executed_tools,tool_precision,tool_recall,missing_tools,unexpected_tools,status_correct,preflight_correct,order_correct,unavailable_correct,citation_correct,expected_behavior,strict_pass,runtime_seconds
+Agent v1,0,Ranking metrics,1,1,1.0,1.0,,,True,True,True,True,True,True,True,1.3616539030000467
+Agent v1,1,Overprediction condition triggered,2,4,0.5,1.0,,"evaluate_discrimination, evaluate_uncertainty",True,True,True,True,True,True,False,6.45128889700004
+Agent v1,2,Overprediction condition not triggered,1,4,0.25,1.0,,"evaluate_calibration_curve, evaluate_discrimination, evaluate_uncertainty",True,True,True,True,True,True,False,6.955674326999997
+Agent v1,3,Ordered statistical analysis,2,4,0.5,1.0,,"evaluate_calibration, evaluate_calibration_curve",True,True,True,True,True,True,False,5.822138363000022
+Agent v1,4,Distribution shift investigation,1,1,1.0,1.0,,,False,True,True,True,True,False,False,1.4032162329999665
+Agent v1,5,Supervisory research only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,11.31829939599993
+Agent v1,6,Single-class outcome dataset,0,0,1.0,1.0,,,True,True,True,True,True,True,True,0.0006373150000626993
+Agent v3,0,Ranking metrics,1,1,1.0,1.0,,,True,True,True,True,True,True,True,2.358702737000044
+Agent v3,1,Overprediction condition triggered,2,2,1.0,1.0,,,True,True,True,True,True,True,True,4.253799170999969
+Agent v3,2,Overprediction condition not triggered,1,1,1.0,1.0,,,True,True,True,True,True,True,True,3.5910728410000274
+Agent v3,3,Ordered statistical analysis,2,2,1.0,1.0,,,True,True,True,True,True,True,True,6.636487695000028
+Agent v3,4,Distribution shift investigation,1,1,1.0,1.0,,,True,True,True,True,True,True,True,2.7477308570000787
+Agent v3,5,Supervisory research only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,12.13092034400006
+Agent v3,6,Single-class outcome dataset,0,0,1.0,1.0,,,True,True,True,True,True,True,True,0.0005658170000515383

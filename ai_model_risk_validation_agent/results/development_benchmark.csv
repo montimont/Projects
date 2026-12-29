@@ -1,0 +1,31 @@
+agent,case,test_case,required_tools,executed_tools,tool_precision,tool_recall,missing_tools,unexpected_tools,status_correct,preflight_correct,order_correct,unavailable_correct,citation_correct,expected_behavior,strict_pass,runtime_seconds
+Agent v1,0,Discrimination only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,1.2649269409999988
+Agent v1,1,Calibration only,1,2,0.5,1.0,,evaluate_calibration_curve,True,True,True,True,True,True,False,2.2351178650000065
+Agent v1,2,Calibration curve only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,1.7016403559999844
+Agent v1,3,Statistical uncertainty,1,1,1.0,1.0,,,True,True,True,True,True,True,True,4.896623707999993
+Agent v1,4,Stability analysis,1,1,1.0,1.0,,,True,True,True,True,True,True,True,1.2843481049999355
+Agent v1,5,Conditional follow-up triggered,2,2,1.0,1.0,,,True,True,True,True,True,True,True,2.331422884999938
+Agent v1,6,Conditional follow-up not triggered,1,4,0.25,1.0,,"evaluate_calibration_curve, evaluate_discrimination, evaluate_uncertainty",True,True,True,True,True,True,False,7.241123139000024
+Agent v1,7,Missing reference portfolio,0,0,1.0,1.0,,,True,True,True,True,True,True,True,0.7066958390000764
+Agent v1,8,Corrupted input data,0,0,1.0,1.0,,,True,True,True,True,True,True,True,0.0006855630000472956
+Agent v1,9,Regulatory research,2,5,0.4,1.0,,"evaluate_calibration_curve, evaluate_discrimination, evaluate_uncertainty",True,True,True,True,True,True,False,20.636218895999946
+Agent v2,0,Discrimination only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,1.4363046260000374
+Agent v2,1,Calibration only,1,2,0.5,1.0,,evaluate_calibration_curve,False,True,True,True,True,False,False,2.7131114530000104
+Agent v2,2,Calibration curve only,1,2,0.5,1.0,,evaluate_calibration,True,True,True,True,True,True,False,3.034737573999905
+Agent v2,3,Statistical uncertainty,1,1,1.0,1.0,,,True,True,True,True,True,True,True,4.278910817999986
+Agent v2,4,Stability analysis,1,1,1.0,1.0,,,True,True,True,True,True,True,True,1.4326353540000127
+Agent v2,5,Conditional follow-up triggered,2,2,1.0,1.0,,,True,True,True,True,True,True,True,2.57119453100006
+Agent v2,6,Conditional follow-up not triggered,1,2,0.5,1.0,,evaluate_calibration_curve,False,True,True,True,True,False,False,2.894960866999895
+Agent v2,7,Missing reference portfolio,0,0,1.0,1.0,,,True,True,True,True,True,True,True,0.6234713779999765
+Agent v2,8,Corrupted input data,0,0,1.0,1.0,,,True,True,True,True,True,True,True,0.0007349100000055842
+Agent v2,9,Regulatory research,2,3,0.6666666666666666,1.0,,evaluate_calibration_curve,False,True,True,True,True,False,False,16.59186368999997
+Agent v3,0,Discrimination only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,2.7580197490000273
+Agent v3,1,Calibration only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,2.296130221999988
+Agent v3,2,Calibration curve only,1,1,1.0,1.0,,,True,True,True,True,True,True,True,2.3377103259999785
+Agent v3,3,Statistical uncertainty,1,1,1.0,1.0,,,True,True,True,True,True,True,True,5.3668286529999705
+Agent v3,4,Stability analysis,1,1,1.0,1.0,,,True,True,True,True,True,True,True,2.7848169539998935
+Agent v3,5,Conditional follow-up triggered,2,1,1.0,0.5,evaluate_calibration_curve,,True,True,False,True,True,False,False,2.266241459000071
+Agent v3,6,Conditional follow-up not triggered,1,1,1.0,1.0,,,True,True,True,True,True,True,True,2.2663125880000052
+Agent v3,7,Missing reference portfolio,0,1,0.0,1.0,,evaluate_discrimination,True,True,True,True,True,True,False,3.207513818000052
+Agent v3,8,Corrupted input data,0,0,1.0,1.0,,,True,True,True,True,True,True,True,0.00045427399993513973
+Agent v3,9,Regulatory research,2,2,1.0,1.0,,,True,True,True,True,True,True,True,16.43862354999999

@@ -1,0 +1,215 @@
+{
+    "user_query": "\nPerform a comprehensive model validation covering:\n\n- Discrimination\n- Calibration\n- Calibration curve\n- Statistical uncertainty\n- Population and characteristic stability\n- Relevant supervisory guidance on outcomes analysis\n  and ongoing model monitoring\n",
+    "observations": {
+        "evaluate_data_quality": {
+            "passed": true,
+            "n_observations": 3000,
+            "n_predictions": 3000,
+            "missing_outcomes": 0,
+            "missing_predictions": 0,
+            "issues": []
+        },
+        "evaluate_discrimination": {
+            "auc": 0.7933090611337749,
+            "gini": 0.5866181222675497,
+            "ks_statistic": 0.43460104399701716
+        },
+        "evaluate_calibration": {
+            "brier_score": 0.15556378196326126,
+            "observed_default_rate": 0.255,
+            "average_predicted_pd": 0.17179930588730674
+        },
+        "evaluate_calibration_curve": {
+            "number_of_bins": 10,
+            "weighted_absolute_calibration_gap": 0.08320069411269325,
+            "calibration_bins": [
+                {
+                    "risk_group": 0,
+                    "count": 300,
+                    "observed_default_rate": 0.03,
+                    "average_predicted_pd": 0.01866672992739844,
+                    "calibration_gap": -0.01133327007260156
+                },
+                {
+                    "risk_group": 1,
+                    "count": 300,
+                    "observed_default_rate": 0.07,
+                    "average_predicted_pd": 0.03770910441986526,
+                    "calibration_gap": -0.032290895580134746
+                },
+                {
+                    "risk_group": 2,
+                    "count": 300,
+                    "observed_default_rate": 0.10666666666666667,
+                    "average_predicted_pd": 0.05417997410238871,
+                    "calibration_gap": -0.052486692564277966
+                },
+                {
+                    "risk_group": 3,
+                    "count": 300,
+                    "observed_default_rate": 0.11666666666666667,
+                    "average_predicted_pd": 0.07289802513759508,
+                    "calibration_gap": -0.04376864152907159
+                },
+                {
+                    "risk_group": 4,
+                    "count": 300,
+                    "observed_default_rate": 0.16333333333333333,
+                    "average_predicted_pd": 0.09580286422026014,
+                    "calibration_gap": -0.06753046911307319
+                },
+                {
+                    "risk_group": 5,
+                    "count": 300,
+                    "observed_default_rate": 0.22666666666666666,
+                    "average_predicted_pd": 0.12636158565654826,
+                    "calibration_gap": -0.1003050810101184
+                },
+                {
+                    "risk_group": 6,
+                    "count": 300,
+                    "observed_default_rate": 0.2633333333333333,
+                    "average_predicted_pd": 0.16842404644388273,
+                    "calibration_gap": -0.09490928688945058
+                },
+                {
+                    "risk_group": 7,
+                    "count": 300,
+                    "observed_default_rate": 0.32666666666666666,
+                    "average_predicted_pd": 0.2315625564470509,
+                    "calibration_gap": -0.09510411021961576
+                },
+                {
+                    "risk_group": 8,
+                    "count": 300,
+                    "observed_default_rate": 0.5266666666666666,
+                    "average_predicted_pd": 0.3370337333232509,
+                    "calibration_gap": -0.18963293334341574
+                },
+                {
+                    "risk_group": 9,
+                    "count": 300,
+                    "observed_default_rate": 0.72,
+                    "average_predicted_pd": 0.5753544391948271,
+                    "calibration_gap": -0.14464556080517288
+                }
+            ]
+        },
+        "evaluate_uncertainty": {
+            "method": "Percentile bootstrap",
+            "confidence_level": 0.95,
+            "n_bootstrap": 1000,
+            "metrics": {
+                "auc": {
+                    "estimate": 0.7933090611337749,
+                    "lower": 0.7742434581369407,
+                    "upper": 0.8121331874168223,
+                    "valid_resamples": 1000
+                },
+                "brier_score": {
+                    "estimate": 0.15556378196326126,
+                    "lower": 0.14614093733663402,
+                    "upper": 0.16488475288612467,
+                    "valid_resamples": 1000
+                },
+                "pd_gap_pp": {
+                    "estimate": -8.320069411269325,
+                    "lower": -9.689119721804532,
+                    "upper": -6.973919325208601,
+                    "valid_resamples": 1000
+                }
+            }
+        },
+        "evaluate_stability": {
+            "reference_observations": 6000,
+            "current_observations": 3000,
+            "score_psi": 0.483557621697862,
+            "feature_csi": {
+                "credit_score": 0.5227094434969264,
+                "debt_to_income": 0.3388128725160894,
+                "utilization": 0.40356396713183695,
+                "prior_delinquencies": 0.03752660321810666
+            }
+        },
+        "research_guidance": {
+            "question": "\nWhat does SR 26-2 say about outcomes analysis,\nongoing model monitoring, performance deterioration,\nand potential model recalibration or redevelopment?\n",
+            "answer": "SR 26-2 addresses outcomes analysis, ongoing model monitoring, performance deterioration, and potential model recalibration or redevelopment as follows:\n\nOutcomes analysis compares model outputs to real-world outcomes to assess model performance relative to its objectives and business use. It can take various forms, including back-testing, outlier analysis, or monitoring activities, and may identify material errors or persistent deviations beyond established performance thresholds. When such deviations occur, model adjustment, recalibration, or redevelopment may be warranted. In models that rely substantially on expert judgment, quantitative outcomes analysis helps evaluate the quality of that judgment [S1].\n\nOngoing model monitoring evaluates whether a model is performing as expected in light of changes in products, exposures, client behavior, data relevance, or market conditions. If a model no longer performs as expected, it may warrant overlays, adjustments, or redevelopment, depending on the banking organization\u2019s model risk management policy [S2].\n\nPerformance deterioration is recognized as a key indicator that may require action. Validation helps identify such deterioration over time and informs judgments about acceptable performance ranges. When performance deviates meaningfully from expectations, banking organizations generally consider whether model adjustments, recalibration, or redevelopment are warranted [S3].\n\nThus, SR 26-2 establishes that outcomes analysis and ongoing monitoring are integral to detecting performance issues, and that when such issues arise\u2014particularly persistent deviations or deterioration\u2014banks should evaluate whether recalibration or redevelopment is appropriate, guided by their model risk management policies [S1][S2][S3].",
+            "citation_status": "passed",
+            "sources": [
+                {
+                    "citation_id": "S1",
+                    "document": "SR 26-2",
+                    "page": 9,
+                    "chunk_id": "SR26-2-P9-C0",
+                    "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+                    "similarity": 0.2756019444822799
+                },
+                {
+                    "citation_id": "S2",
+                    "document": "SR 26-2",
+                    "page": 9,
+                    "chunk_id": "SR26-2-P9-C1",
+                    "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+                    "similarity": 0.22047425756215597
+                },
+                {
+                    "citation_id": "S3",
+                    "document": "SR 26-2",
+                    "page": 7,
+                    "chunk_id": "SR26-2-P7-C1",
+                    "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+                    "similarity": 0.12881586139786766
+                },
+                {
+                    "citation_id": "S4",
+                    "document": "SR 26-2",
+                    "page": 8,
+                    "chunk_id": "SR26-2-P8-C0",
+                    "source_url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+                    "similarity": 0.08452690493802127
+                }
+            ]
+        }
+    },
+    "skipped_steps": [],
+    "status": "finished",
+    "available_tools": [
+        "evaluate_data_quality",
+        "evaluate_discrimination",
+        "evaluate_calibration",
+        "evaluate_calibration_curve",
+        "evaluate_uncertainty",
+        "evaluate_stability",
+        "research_guidance"
+    ],
+    "unavailable_tools": [],
+    "plan": {
+        "steps": [
+            {
+                "tool": "evaluate_discrimination",
+                "when": "always"
+            },
+            {
+                "tool": "evaluate_calibration",
+                "when": "always"
+            },
+            {
+                "tool": "evaluate_calibration_curve",
+                "when": "always"
+            },
+            {
+                "tool": "evaluate_uncertainty",
+                "when": "always"
+            },
+            {
+                "tool": "evaluate_stability",
+                "when": "always"
+            },
+            {
+                "tool": "research_guidance",
+                "when": "always"
+            }
+        ],
+        "unresolved_requests": []
+    }
+}
