@@ -2,9 +2,9 @@
 
 A custom LLM-powered agent for credit risk model validation, statistical analysis, and supervisory research. The system translates natural-language validation requests into executable plans, invokes deterministic Python tools, retrieves relevant supervisory guidance, and produces an auditable validation report through an interactive Gradio application.
 
-The project combines **agentic AI, credit risk analytics, quantitative model validation, and AI governance**. It is implemented in Python and designed to run in Google Colab using an open-weight LLM, without an external agent orchestration framework.
+The project combines agentic AI, credit risk analytics, quantitative model validation, and AI governance. It is implemented in Python and designed to run in Google Colab using an open-weight LLM, without an external agent orchestration framework.
 
-> **Research prototype:** All borrower portfolios are synthetic. The application supports independent human review; it does not approve models, establish regulatory compliance, or demonstrate production readiness.
+**Research prototype:** All borrower portfolios are synthetic. The application supports independent human review; it does not approve models, establish regulatory compliance, or demonstrate production readiness.
 
 ## Project Objectives
 
@@ -17,25 +17,7 @@ The project combines **agentic AI, credit risk analytics, quantitative model val
 
 ## System Architecture
 
-The selected architecture is a **plan-and-execute agent (V3)**. The LLM determines the requested analytical workflow, while Python validates the plan, enforces execution constraints, computes metrics, and assembles the quantitative evidence.
-
-```mermaid
-flowchart TD
-    A[User validation request] --> B[Data quality preflight]
-    B --> C{Valid input?}
-    C -->|No| D[Block execution]
-    C -->|Yes| E[Resolve available tools]
-    E --> F[LLM execution planner]
-    F --> G[Deterministic plan validation]
-    G --> H[Conditional tool execution]
-    H --> I[Statistical validation tools]
-    H --> J[Regulatory RAG research]
-    I --> K[Structured evidence and audit trail]
-    J --> K
-    K --> L[Comprehensive evidence check]
-    L --> M[Dashboard and downloadable report]
-    M --> N[Independent human review]
-```
+The selected architecture is a plan-and-execute agent (V3). The LLM determines the requested analytical workflow, while Python validates the plan, enforces execution constraints, computes metrics, and assembles the quantitative evidence.
 
 ### Agent Controls
 
@@ -66,17 +48,17 @@ Completion of an execution plan does not by itself establish that all user requi
 A logistic regression PD model is fitted on a synthetic development portfolio using standardized borrower characteristics. The fitted model is then applied to a separate validation portfolio and a stressed portfolio without refitting.
 
 | Portfolio | Observations | Purpose |
-|---|---:|---|
+|---|---|---|
 | Development / reference | 6,000 | Model fitting and stability reference |
 | Validation | 3,000 | Independent synthetic sample from the baseline population |
 | Stressed | 3,000 | Simulated shifts in borrower risk characteristics and default propensity |
 
 The model uses credit score, debt-to-income ratio, utilization, and prior delinquencies. The stressed portfolio is a controlled synthetic scenario, not an institution-specific or regulatory stress-testing exercise.
 
-### Experiment 1 — Credit Risk Model Validation
+## Experiment 1 — Credit Risk Model Validation
 
 | Metric | Validation portfolio | Stressed portfolio |
-|---|---:|---:|
+|---|---|---|
 | ROC-AUC | 0.7864 | 0.7933 |
 | Gini coefficient | 0.5728 | 0.5866 |
 | KS statistic | 0.4526 | 0.4346 |
@@ -90,12 +72,12 @@ The model uses credit score, debt-to-income ratio, utilization, and prior delinq
 
 The Brier score increases under stress, but because default prevalence also changes substantially, the raw Brier scores alone should not be interpreted as a pure measure of calibration deterioration. The direction and magnitude of probability bias are additionally assessed using the PD gap, calibration curve, and bootstrap intervals.
 
-#### Statistical Uncertainty
+### Statistical Uncertainty
 
 Reported 95% percentile bootstrap intervals use 1,000 paired borrower-level resamples under the assumption of independent observations and a fixed fitted model.
 
 | Portfolio | Metric | Estimate | 95% confidence interval |
-|---|---|---:|---|
+|---|---|---|---|
 | Validation | ROC-AUC | 0.7864 | [0.7570, 0.8163] |
 | Validation | Brier score | 0.0639 | [0.0569, 0.0708] |
 | Validation | PD gap (pp) | +0.7981 | [-0.1073, 1.6776] |
@@ -105,10 +87,10 @@ Reported 95% percentile bootstrap intervals use 1,000 paired borrower-level resa
 
 The stressed portfolio's PD gap interval excludes zero, supporting evidence of aggregate underprediction within the assumed simulation and bootstrap framework. The validation portfolio's PD gap interval includes zero.
 
-#### Population and Characteristic Stability
+### Population and Characteristic Stability
 
 | Stability measure | Validation | Stressed |
-|---|---:|---:|
+|---|---|---|
 | Score PSI | 0.0058 | 0.4836 |
 | CSI — Credit score | 0.0069 | 0.5227 |
 | CSI — Debt-to-income | 0.0035 | 0.3388 |
@@ -116,11 +98,6 @@ The stressed portfolio's PD gap interval excludes zero, supporting evidence of a
 | CSI — Prior delinquencies | 0.0064 | 0.0375 |
 
 The largest measured characteristic shift in the stressed sample is credit score. Stability indices detect distributional changes; they do not establish causation. The dashboard uses illustrative monitoring thresholds of 0.10 and 0.25 rather than mandatory regulatory or institution-specific acceptance criteria.
-
-<!-- Optional: after uploading the exported figures, uncomment these images and verify their paths.
-![Stressed portfolio calibration curve](figures/calibration_curve.png)
-![Population and characteristic stability](figures/population_stability.png)
--->
 
 ## Regulatory Retrieval-Augmented Generation
 
@@ -133,7 +110,7 @@ The research component supports discussion of outcomes analysis, ongoing monitor
 Three agent architectures were compared on a development benchmark of 10 behavioral test cases. Tests include scoped tool requests, conditional follow-ups, unavailable tools, invalid input data, and regulatory research. An additional seven unseen prompt scenarios were used to compare V1 and V3.
 
 | Architecture | Description | Development strict pass rate | Development expected behavior rate | Holdout strict pass rate |
-|---|---|---:|---:|---:|
+|---|---|---|---|---|
 | V1 | Iterative LLM tool selection | 70% | 100% | 42.86% |
 | V2 | Iterative selection with optimized prompting | 60% | 70% | Not evaluated |
 | V3 | Validated plan-and-execute workflow | 80% | 90% | 100% |
@@ -141,21 +118,17 @@ Three agent architectures were compared on a development benchmark of 10 behavio
 ### Holdout Benchmark Results
 
 | Evaluation metric | Agent V1 | Agent V3 |
-|---|---:|---:|
+|---|---|---|
 | Tests passed (strict) | 3 / 7 | 7 / 7 |
 | Strict pass rate | 42.86% | 100% |
 | Expected behavior rate | 85.71% | 100% |
 | Average tool precision | 70.83% | 100% |
 | Average tool recall | 100% | 100% |
-| Average runtime | 5.2256 s | 4.6997 s |
+| Average runtime | 4.8331 s | 4.4477 s |
 
 Expected behavior considers required tool execution and applicable status, preflight, ordering, availability, and citation checks. Strict passes additionally require no unexpected tools. Average tool precision and recall are calculated over analytical test cases with required tools, excluding the mandatory preflight from tool-selection scoring.
 
 **Architecture selection:** V3 achieved a 57.14 percentage-point improvement in strict pass rate on the seven-case holdout while preserving tool recall in that evaluation. V3 was therefore selected for the dashboard. It did not pass every development test, and the small benchmark uses synthetic portfolios; these results demonstrate promise within the experimental scope rather than general agent reliability. Runtime measurements are specific to the recorded Colab environment.
-
-<!-- Optional: after uploading, uncomment the benchmark figure.
-![Agent architecture benchmark comparison](figures/agent_benchmark_comparison.png)
--->
 
 ## Interactive Application
 
@@ -170,17 +143,13 @@ The Gradio interface provides access to both baseline and stressed synthetic por
 - **Execution Plan:** The validated plan used for the current run.
 - **Audit Trail:** Complete structured execution state, including available tools and unresolved requests.
 
-Example request:
+**Example request:**
 
 > Perform a comprehensive model validation covering discrimination, calibration, calibration curve, statistical uncertainty, population and characteristic stability, and relevant supervisory guidance on outcomes analysis and ongoing model monitoring.
 
-Conditional request:
+**Conditional request:**
 
 > Evaluate calibration. If the model underpredicts defaults, perform a calibration curve analysis.
-
-<!-- Optional: after uploading, uncomment the dashboard screenshot.
-![Gradio model validation dashboard](figures/dashboard.png)
--->
 
 ## Technology Stack
 
@@ -238,8 +207,7 @@ No proprietary borrower records are needed. The demo link is temporary and shoul
 - **Agent reliability:** Small development and holdout benchmarks cannot establish generalization or production readiness. An LLM may omit a required action or produce an unsuitable plan. Broader adversarial and independent evaluation is needed.
 - **RAG grounding:** The retrieval corpus is limited. Citation-identifier checks are not semantic entailment checks or regulatory compliance assessments.
 - **Human oversight:** The dashboard shows the executed plan and supports review of evidence. It does not enforce a separate pre-execution human approval step or automatically approve the credit risk model.
-- **Potential extensions:** Representative real-world data (with appropriate permissions), time-based validation, challenger models, more robust retrieval and claim verification, expanded agent evaluation, configurable monitoring policies, and a separate plan-approval workflow.
 
----
+**Potential extensions:** Representative real-world data (with appropriate permissions), time-based validation, challenger models, more robust retrieval and claim verification, expanded agent evaluation, configurable monitoring policies, and a separate plan-approval workflow.
 
 **Project takeaway:** A financial AI agent should not be trusted merely because it produces a plausible answer. This project demonstrates an approach that combines LLM-based orchestration with deterministic statistical evidence, explicit controls, traceable research, and empirical evaluation of the agent itself.
