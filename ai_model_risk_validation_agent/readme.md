@@ -19,6 +19,29 @@ The project combines agentic AI, credit risk analytics, quantitative model valid
 
 The selected architecture is a plan-and-execute agent (V3). The LLM determines the requested analytical workflow, while Python validates the plan, enforces execution constraints, computes metrics, and assembles the quantitative evidence.
 
+```mermaid
+flowchart TD
+    A["User request and portfolio"] --> B{"Data quality check passed?"}
+    B -- "No" --> X["Run blocked"]
+    B -- "Yes" --> C["Identify tools with available inputs"]
+    C --> D["LLM planner drafts JSON plan"]
+    D --> E{"Python validates plan"}
+    E -- "Invalid: retry once" --> D
+    E -- "Still invalid" --> Y["Run stopped"]
+    E -- "Valid" --> F["Python executes steps and evaluates conditions"]
+    F --> G["Quantitative tools: discrimination, calibration, calibration curve, uncertainty, stability"]
+    F --> H["Supervisory research: TF-IDF retrieval, LLM answer, citation check"]
+    G --> I["Recorded evidence and audit trail"]
+    H --> I
+    I --> J["Gradio dashboard"]
+    I --> K{"Comprehensive evidence complete?"}
+    K -- "Yes" --> L["Downloadable validation report"]
+    K -- "No" --> M["Missing items listed, no report"]
+    L --> J
+    M --> J
+    J --> N["Independent human review"]
+```
+
 ### Agent Controls
 
 - Mandatory data quality checks before analytical execution.
