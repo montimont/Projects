@@ -55,7 +55,7 @@ A logistic regression PD model is fitted on a synthetic development portfolio us
 
 The model uses credit score, debt-to-income ratio, utilization, and prior delinquencies. The stressed portfolio is a controlled synthetic scenario, not an institution-specific or regulatory stress-testing exercise.
 
-## Experiment 1 — Credit Risk Model Validation
+## Experiment 1: Credit Risk Model Validation
 
 | Metric | Validation portfolio | Stressed portfolio |
 |---|---|---|
@@ -92,10 +92,10 @@ The stressed portfolio's PD gap interval excludes zero, supporting evidence of a
 | Stability measure | Validation | Stressed |
 |---|---|---|
 | Score PSI | 0.0058 | 0.4836 |
-| CSI — Credit score | 0.0069 | 0.5227 |
-| CSI — Debt-to-income | 0.0035 | 0.3388 |
-| CSI — Utilization | 0.0065 | 0.4036 |
-| CSI — Prior delinquencies | 0.0064 | 0.0375 |
+| CSI: Credit score | 0.0069 | 0.5227 |
+| CSI: Debt-to-income | 0.0035 | 0.3388 |
+| CSI: Utilization | 0.0065 | 0.4036 |
+| CSI: Prior delinquencies | 0.0064 | 0.0375 |
 
 The largest measured characteristic shift in the stressed sample is credit score. Stability indices detect distributional changes; they do not establish causation. The dashboard uses illustrative monitoring thresholds of 0.10 and 0.25 rather than mandatory regulatory or institution-specific acceptance criteria.
 
@@ -105,7 +105,7 @@ The RAG component retrieves relevant page-level document chunks using TF-IDF sim
 
 The research component supports discussion of outcomes analysis, ongoing monitoring, performance deterioration, and possible recalibration or redevelopment of the underlying credit risk model. Citation checks verify identifiers against retrieved sources; they do not establish that each claim is semantically supported or that the guidance applies to the AI agent itself. Regulatory interpretation remains subject to independent human review.
 
-## Experiment 2 — Evaluating the Agent
+## Experiment 2: Evaluating the Agent
 
 Three agent architectures were compared on a development benchmark of 10 behavioral test cases. Tests include scoped tool requests, conditional follow-ups, unavailable tools, invalid input data, and regulatory research. An additional seven unseen prompt scenarios were used to compare V1 and V3.
 
